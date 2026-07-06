@@ -1,45 +1,36 @@
-# Batch Job Audit
-
 ![Batch Job Audit cover](assets/readme-cover.svg)
+
+# Batch Job Audit
 
 > Check batch job configs for retries, checkpoints, and duplicate safety
 
-![stack](https://img.shields.io/badge/stack-Python-16a34a?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-dc2626?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-7c3aed?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-0891b2?style=flat-square)
+This is a review desk for batch jobs. The useful part is not a dashboard; it is the tiny repeatable moment where vague records become specific findings.
 
-## At a glance
+## Finding catalog for `batch-job-audit`
 
-| Area | Detail |
-| --- | --- |
-| Focus | batch jobs |
-| Command | `batch-job-audit` |
-| Formats | text, JSON, JSONL, CSV |
-| Output | Markdown table or JSON |
-
-## What it checks
-
-| Rule | Severity | What it catches |
+| Finding | Level | Why it matters |
 | --- | --- | --- |
 | `retry-forever` | high | retry policy is unbounded |
 | `missing-checkpoint` | medium | checkpointing is missing |
 | `missing-dedupe` | low | duplicate handling is unclear |
 
-## Try it locally
+## Try the sample
 
 ```bash
+git clone https://github.com/mertefekurt/batch-job-audit.git
+cd batch-job-audit
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
+```
+
+```bash
 batch-job-audit examples/sample.txt
-batch-job-audit examples/sample.txt --json --fail-on medium
+batch-job-audit examples/sample.txt --json
 ```
 
-## Notes from the code
+## Reading the output
 
-`rules.py` keeps the project policy explicit, while `core.py` handles parsing and report rendering. The CLI stays thin on purpose so the checks are easy to test.
-
-## Verify
-
-```bash
-python -m pip install -e ".[dev]"
-ruff check .
-pytest
-python -m batch_job_audit --help
-```
+- Markdown is meant for humans reviewing a change.
+- JSON is meant for CI, scripts, or saved reports.
+- `--fail-on` lets the repo decide how strict a gate should be.
